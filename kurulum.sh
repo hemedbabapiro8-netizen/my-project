@@ -309,20 +309,25 @@ async def oynat_loop():
     print("🏁 KAOS döngüsü durdu.")
 
 
-if __name__ == "__main__":
-    threading.Thread(target=terminal_dinleyici, daemon=True).start()
 
+if __name__ == "__main__":
     loop = asyncio.new_event_loop()
     asyncio.set_event_loop(loop)
     main_loop = loop
+
+    threading.Thread(
+        target=terminal_dinleyici,
+        daemon=True
+    ).start()
+
     try:
         app.start("0.0.0.0", 6464)
     except KeyboardInterrupt:
         print("🛑 Kapatılıyor...")
         calisiyor = False
     finally:
+        asyncio.set_event_loop(None)
         loop.close()
-
 PY
 
 echo ""
