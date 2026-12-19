@@ -12,8 +12,7 @@ pkg upgrade -y
 
 pkg install python git nano -y
 
-python -m pip install --upgrade pip
-python -m pip install bedrockpy
+pip install bedrockpy
 
 cat > main.py <<'PY'
 import asyncio
